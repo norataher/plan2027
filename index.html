@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<title>خطة 2027 اليومية</title>
+<meta name="claude:search" content="جدول متابعة يومي بالعربي لسنة 2027، شهر بشهر. فيه مواعيد الصلاة في القاهرة ومربعات للصلاة والأذكار والوجبات والعادات اليومية، وعمود اليوم ثابت على اليمين، وعدّاد لما تم إنجازه في الشهر، ومجموع تقديري لسعرات الوجبات المعلّمة كل يوم، وصفحة تعديل لإضافة الأعمدة أو تغييرها أو حذفها. An editable Arabic right-to-left monthly habit tracker with prayer times, in plum and pale green.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#a64d79" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#8a3c63" media="(prefers-color-scheme:dark)">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-title" content="خطة 2027">
+<style>
+@font-face{font-family:Cairo;font-weight:400 700;font-display:swap;src:url(fonts/cairo-arabic.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+2010-2011,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Cairo;font-weight:400 700;font-display:swap;src:url(fonts/cairo-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-200B,U+2012-206F,U+2212}
+:root{color-scheme:light dark;--plum:light-dark(#a64d79,#8a3c63);--on:#fff;--bg:light-dark(#fff,#1b1218);--ink:light-dark(#241a20,#f3e9ee);--g1:light-dark(#d9ead3,#22331f);--g2:light-dark(#b6d7a8,#345030);--pk:light-dark(#f3dfe8,#40233a);--line:light-dark(#8fae84,#4d6a47);--ok:light-dark(#38761d,#a5d98f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:var(--bg);color:var(--ink);font:16px/1.5 Cairo,Tahoma,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ok);outline-offset:-3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--plum);color:var(--on);padding:10px 16px 0;flex:none}
+header>div{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between}
+h1{font-size:clamp(21px,5.4vw,32px);line-height:1.3;margin:0;font-weight:700}
+.sw{display:flex;gap:4px}
+.sw button,.ms button{background:none;border:0;color:var(--on);min-height:44px;padding:0 12px;border-radius:8px;white-space:nowrap}
+.sw [aria-pressed=true]{background:#fff;color:#7d2f57;font-weight:700}
+.ms{display:flex;overflow-x:auto;margin:4px -16px 0;padding:0 8px}
+.ms button{flex:none;border-radius:0;border-bottom:4px solid transparent}
+.ms [aria-pressed=true]{font-weight:700;border-color:#d9ead3}
+#st{margin:0;padding:4px 16px;font-size:14px;flex:none;background:var(--g1);min-height:30px}
+#st.bad{background:var(--pk);font-weight:700}
+</style>
+<header><div><h1 id="h">خطة شهر يناير 2027</h1><div class="sw"><button id="v1" aria-pressed="true">الجدول</button><button id="v2" aria-pressed="false">برنامج اليوم</button><button id="v3" aria-pressed="false">تعديل</button></div></div>
+<nav class="ms" id="ms" aria-label="الشهور"></nav></header>
+<p id="st" role="status">بيحمّل علاماتك…</p>
+<style>
+#t{flex:1;overflow:auto;overscroll-behavior:contain}
+table{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%;font-size:14px}
+th,td{border-left:1px solid var(--line);border-bottom:1px solid var(--line);padding:0;text-align:center;background:var(--g1);width:68px;min-width:68px}
+thead th{position:sticky;top:0;z-index:2;background:var(--g2);padding:6px 3px;font-weight:700;line-height:1.3;height:62px}
+thead small{display:block;font-weight:400;font-size:13px}
+thead .w{width:158px;min-width:158px;padding:6px}thead .i{margin-top:3px;padding-top:3px;border-top:1px solid var(--line)}
+.p{background:var(--pk)}thead .p{background:var(--plum);color:var(--on)}
+tr>:first-child{position:sticky;inset-inline-start:0;z-index:1;width:84px;min-width:84px;background:var(--g2);font-weight:700;border-left:3px solid var(--plum)}
+thead tr>:first-child,tfoot tr>:first-child{z-index:3}
+tbody th b{display:block;font-size:18px;line-height:1.1}
+tbody th em{display:block;font-style:normal;font-size:13px;line-height:1.3;white-space:nowrap}
+tbody th span{line-height:1.3;display:block;font-weight:600;font-size:13px}
+.f>*{background:var(--plum)!important;color:var(--on)}
+.now th{background:var(--ok);color:var(--bg)}.now td{border-bottom:3px solid var(--ok)}
+td button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;height:60px;background:none;border:0;padding:0}
+td i{width:22px;height:22px;border:2px solid currentColor;border-radius:5px;display:grid;place-items:center}
+td [aria-pressed=true] i{background:var(--ok);border-color:var(--ok)}
+.f [aria-pressed=true] i{background:#fff;border-color:#fff}
+td [aria-pressed=true] i::after{content:"";width:6px;height:12px;border:solid var(--bg);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-2px)}
+.f [aria-pressed=true] i::after{border-color:#7d2f57}
+tfoot th,tfoot td{position:sticky;bottom:0;z-index:2;background:var(--plum);color:var(--on);height:40px;font-weight:700;font-size:13px}
+tfoot tr>:first-child{background:var(--plum)}
+</style>
+<main id="t" tabindex="0" aria-label="جدول الشهر"></main>
+<style>
+#d{flex:1;overflow:auto;padding:0 16px 40px}
+#d>*{max-width:760px;margin-inline:auto}
+#d h2{font-size:22px;margin:24px auto 8px}
+.r{display:grid;grid-template-columns:84px minmax(0,1fr);gap:0 14px;padding:12px;border-bottom:1px solid var(--line);background:var(--g1)}
+.r.p{background:var(--pk)}
+.r time{font-weight:600;font-size:14px;padding-top:2px}
+.r b{font-size:17px}.r p,.r ul{margin:0}.r ul{padding-inline-start:18px}
+.r input{width:100%;min-height:44px;margin-top:6px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px}
+.n{font-size:14px;margin-top:20px!important}
+</style>
+<section id="d" hidden></section>
+<style>
+#e{flex:1;overflow:auto;padding:0 16px 60px}
+#e>*{max-width:760px;margin-inline:auto}
+#e h2{font-size:22px;margin:20px auto 4px}#e p{margin-block:0 12px}
+#e button{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--plum);background:var(--bg);white-space:nowrap}
+#e button.go{background:var(--plum);color:var(--on);font-weight:700}
+#e button:disabled{opacity:.5}
+.x{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--g1)}
+.x.p{background:var(--pk)}.x div{flex:1 1 140px}.x b,.x small{display:block}.x small{font-size:13px}
+#e .h{touch-action:none;cursor:grab;padding:0;width:44px;flex:none;border-color:transparent;background:none;display:grid;place-items:center;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.h svg{width:20px;height:20px;fill:currentColor;pointer-events:none}
+.x.go{background:var(--plum);color:var(--on);position:relative;z-index:1;box-shadow:0 4px 14px #0006}.x.go button:not(.h){visibility:hidden}
+.dg,.dg *{cursor:grabbing!important;-webkit-user-select:none;user-select:none}
+form{display:grid;gap:12px;padding:16px;margin-block:8px 16px;background:var(--g2);border-radius:8px}
+form label{display:grid;gap:4px;font-weight:600}
+form input:not([type=checkbox]),form select,form textarea{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:16px;font-weight:400}
+fieldset{border:0;margin:0;padding:0}legend{font-weight:600;padding:0}
+.dy{display:flex;flex-wrap:wrap;gap:0 14px}.dy label{display:flex;align-items:center;gap:6px;min-height:44px;font-weight:400}.dy input{width:22px;height:22px;accent-color:var(--plum)}
+.ac{display:flex;gap:8px}#fe{font-weight:700;margin:0}
+</style>
+<section id="e" hidden></section>
+<style>
+#q{width:min(400px,calc(100vw - 32px));border:0;border-radius:12px;padding:20px;background:var(--bg);color:var(--ink);box-shadow:0 8px 32px #0008}
+#q::backdrop{background:#0008}
+#q p{margin:0 0 16px;white-space:pre-line}
+#q button{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--plum);background:var(--bg)}
+#q button.go{background:var(--plum);color:var(--on);font-weight:700}
+</style>
+<dialog id="q" aria-labelledby="qt"><p id="qt"></p><div class="ac"><button class="go" id="qy"></button><button id="qn">إلغاء</button></div></dialog>
+<input type="file" id="bf" aria-label="ملف النسخة الاحتياطية" hidden>
+<script>
+// Standalone storage: stands in for the database the page used on Claude. Everything is kept in this browser's localStorage under "plan2027:".
+if(!window.claude){
+  const P="plan2027:",subs={},read=p=>{const v=localStorage.getItem(P+p);return v?JSON.parse(v):undefined};
+  const snap=p=>{const v=read(p);return{exists:v!==undefined,data:()=>v,metadata:{fromCache:false,hasPendingWrites:false}}};
+  const tell=p=>(subs[p]||[]).forEach(f=>f(snap(p)));
+  const write=(p,v)=>{localStorage.setItem(P+p,JSON.stringify(v));tell(p)};
+  const merge=(a,b)=>{const o={...a};for(const k in b)o[k]=b[k]&&typeof b[k]==="object"&&!Array.isArray(b[k])?merge(o[k]||{},b[k]):b[k];return o};
+  const seed=[{"k":"fajr","l":"الفجر","s":"","p":0},{"k":"sabah","l":"أذكار الصباح","s":"بعد الفجر"},{"k":"quran","l":"ورد القرآن","s":"","v":1},{"k":"tadabbur","l":"فيديو تدبر","s":"أو فهم قرآن","v":1},{"k":"english","l":"إنجليزي","s":"10 دقائق+","v":1},{"k":"birds","l":"رعاية العصافير","s":"بعد الأذكار"},{"k":"banana","l":"موزة","s":"7 ص","c":105},{"k":"breakfast","l":"الفطار","s":"9 ص","c":615,"i":"رغيف بلدي بجبنة شيدر، ونص بكريمة بندق (1 لـ 2 معلقة كبيرة)"},{"k":"dhuhr","l":"الظهر","s":"","p":1},{"k":"eggs","l":"بيض وجبنة بطماطم","s":"1 م","c":660,"e":1,"i":"رغيف بلدي، بيضتين، 2 معلقة قريش، معلقة اسطنبولي، 2 معلقة صلصة، 1 لـ 2 معلقة زيت زيتون"},{"k":"asr","l":"العصر","s":"","p":2},{"k":"masaa","l":"أذكار المساء","s":"بعد العصر"},{"k":"milk","l":"كوباية اللبن","s":"بعد العصر","c":460,"i":"كوباية لبن، 2 معلقة دبس تمر، 2 معلقة كريمة بندق أو زبدة لوز، معلقة صغيرة كاكاو خام"},{"k":"maghrib","l":"المغرب","s":"","p":3},{"k":"lunch","l":"الغداء","s":"بعد اللبن","c":550,"i":"8 معالق أرز، ربع فرخة، كبشتين ملوخية","v":1},{"k":"isha","l":"العشاء","s":"","p":4},{"k":"mom","l":"مساعدة الأم","s":"","v":1},{"k":"kradis","l":"محاضرة كراديس","s":"أحد وأربعاء","d":[0,3],"v":1},{"k":"nuts","l":"مكسرات","s":"بعد المغرب","c":240,"i":"10 فستق، 10 لوز، 5 عين جمل","v":1},{"k":"dates","l":"تمر","s":"آخر اليوم","c":135,"i":"3 تمرات"},{"k":"qiyam","l":"قيام الليل","s":"بعد العشاء","v":1},{"k":"nawm","l":"أذكار النوم","s":"قبل النوم"}];
+  const db={doc:p=>({get:async()=>snap(p),set:async v=>write(p,v),update:async v=>write(p,merge(read(p)||{},v)),onSnapshot(f){(subs[p]=subs[p]||[]).push(f);Promise.resolve().then(()=>f(snap(p)));return()=>{subs[p]=subs[p].filter(x=>x!==f)}}})};
+  addEventListener("storage",e=>{if(e.key&&e.key.startsWith(P))tell(e.key.slice(P.length))});
+  window.claude={use:async()=>{try{if(read("settings/items")===undefined)write("settings/items",{items:seed});return db}catch(e){return null}}};
+}
+</script>
+<script>
+{
+const PT="5:18,11:59,2:48,5:06,6:29;5:19,12:00,2:48,5:07,6:30;5:19,12:00,2:49,5:08,6:30;5:19,12:01,2:50,5:08,6:31;5:20,12:01,2:50,5:09,6:32;5:20,12:02,2:51,5:10,6:32;5:20,12:02,2:52,5:11,6:33;5:20,12:03,2:53,5:11,6:34;5:20,12:03,2:53,5:12,6:34;5:20,12:03,2:54,5:13,6:35;5:20,12:04,2:55,5:14,6:36;5:21,12:04,2:56,5:15,6:37;5:21,12:05,2:56,5:15,6:37;5:21,12:05,2:57,5:16,6:38;5:21,12:05,2:58,5:17,6:39;5:21,12:06,2:59,5:18,6:40;5:20,12:06,2:59,5:19,6:40;5:20,12:06,3:00,5:20,6:41;5:20,12:07,3:01,5:21,6:42;5:20,12:07,3:02,5:21,6:43;5:20,12:07,3:03,5:22,6:43;5:20,12:08,3:03,5:23,6:44;5:20,12:08,3:04,5:24,6:45;5:19,12:08,3:05,5:25,6:46;5:19,12:08,3:06,5:26,6:46;5:19,12:09,3:06,5:27,6:47;5:19,12:09,3:07,5:28,6:48;5:18,12:09,3:08,5:28,6:49;5:18,12:09,3:09,5:29,6:49;5:17,12:09,3:09,5:30,6:50;5:17,12:09,3:10,5:31,6:51|5:17,12:10,3:11,5:32,6:52;5:16,12:10,3:11,5:33,6:52;5:16,12:10,3:12,5:34,6:53;5:15,12:10,3:13,5:34,6:54;5:15,12:10,3:13,5:35,6:54;5:14,12:10,3:14,5:36,6:55;5:13,12:10,3:15,5:37,6:56;5:13,12:10,3:15,5:38,6:57;5:12,12:10,3:16,5:39,6:57;5:12,12:10,3:17,5:39,6:58;5:11,12:10,3:17,5:40,6:59;5:10,12:10,3:18,5:41,7:00;5:09,12:10,3:18,5:42,7:00;5:09,12:10,3:19,5:43,7:01;5:08,12:10,3:20,5:43,7:02;5:07,12:10,3:20,5:44,7:02;5:06,12:10,3:21,5:45,7:03;5:05,12:10,3:21,5:46,7:04;5:05,12:10,3:22,5:46,7:04;5:04,12:10,3:22,5:47,7:05;5:03,12:10,3:23,5:48,7:06;5:02,12:10,3:23,5:49,7:06;5:01,12:09,3:23,5:49,7:07;5:00,12:09,3:24,5:50,7:08;4:59,12:09,3:24,5:51,7:08;4:58,12:09,3:25,5:52,7:09;4:57,12:09,3:25,5:52,7:10;4:56,12:09,3:25,5:53,7:10|4:55,12:08,3:26,5:54,7:11;4:54,12:08,3:26,5:54,7:12;4:53,12:08,3:26,5:55,7:12;4:52,12:08,3:27,5:56,7:13;4:51,12:08,3:27,5:57,7:14;4:50,12:07,3:27,5:57,7:14;4:48,12:07,3:28,5:58,7:15;4:47,12:07,3:28,5:59,7:16;4:46,12:07,3:28,5:59,7:16;4:45,12:06,3:28,6:00,7:17;4:44,12:06,3:29,6:01,7:18;4:43,12:06,3:29,6:01,7:18;4:41,12:06,3:29,6:02,7:19;4:40,12:05,3:29,6:02,7:20;4:39,12:05,3:29,6:03,7:20;4:38,12:05,3:30,6:04,7:21;4:37,12:04,3:30,6:04,7:22;4:35,12:04,3:30,6:05,7:22;4:34,12:04,3:30,6:06,7:23;4:33,12:04,3:30,6:06,7:24;4:31,12:03,3:30,6:07,7:24;4:30,12:03,3:30,6:07,7:25;4:29,12:03,3:31,6:08,7:26;4:28,12:02,3:31,6:09,7:26;4:26,12:02,3:31,6:09,7:27;4:25,12:02,3:31,6:10,7:28;4:24,12:02,3:31,6:11,7:29;4:22,12:01,3:31,6:11,7:29;4:21,12:01,3:31,6:12,7:30;4:20,12:01,3:31,6:12,7:31;4:18,12:00,3:31,6:13,7:31|4:17,12:00,3:31,6:14,7:32;4:16,12:00,3:31,6:14,7:33;4:14,11:59,3:31,6:15,7:34;4:13,11:59,3:31,6:15,7:34;4:11,11:59,3:31,6:16,7:35;4:10,11:59,3:31,6:17,7:36;4:09,11:58,3:31,6:17,7:37;4:07,11:58,3:31,6:18,7:37;4:06,11:58,3:31,6:18,7:38;4:05,11:57,3:31,6:19,7:39;4:03,11:57,3:31,6:20,7:40;4:02,11:57,3:31,6:20,7:41;4:01,11:57,3:31,6:21,7:41;3:59,11:56,3:31,6:21,7:42;3:58,11:56,3:30,6:22,7:43;3:57,11:56,3:30,6:23,7:44;3:55,11:56,3:30,6:23,7:45;3:54,11:55,3:30,6:24,7:45;3:53,11:55,3:30,6:25,7:46;3:51,11:55,3:30,6:25,7:47;3:50,11:55,3:30,6:26,7:48;3:49,11:55,3:30,6:26,7:49;3:48,11:54,3:30,6:27,7:50;3:46,11:54,3:30,6:28,7:50;3:45,11:54,3:30,6:28,7:51;3:44,11:54,3:30,6:29,7:52;3:43,11:54,3:30,6:30,7:53;3:41,11:54,3:30,6:30,7:54;3:40,11:53,3:29,6:31,7:55;4:39,12:53,4:29,7:32,8:56|4:38,12:53,4:29,7:32,8:57;4:37,12:53,4:29,7:33,8:58;4:35,12:53,4:29,7:34,8:58;4:34,12:53,4:29,7:34,8:59;4:33,12:53,4:29,7:35,9:00;4:32,12:53,4:29,7:36,9:01;4:31,12:53,4:29,7:36,9:02;4:30,12:53,4:29,7:37,9:03;4:29,12:53,4:29,7:37,9:04;4:28,12:52,4:29,7:38,9:05;4:27,12:52,4:29,7:39,9:06;4:26,12:52,4:29,7:39,9:07;4:25,12:52,4:29,7:40,9:07;4:24,12:52,4:29,7:41,9:08;4:23,12:52,4:29,7:41,9:09;4:22,12:52,4:29,7:42,9:10;4:21,12:52,4:29,7:43,9:11;4:20,12:52,4:29,7:43,9:12;4:19,12:53,4:29,7:44,9:13;4:18,12:53,4:29,7:45,9:14;4:18,12:53,4:29,7:45,9:15;4:17,12:53,4:29,7:46,9:15;4:16,12:53,4:29,7:46,9:16;4:15,12:53,4:29,7:47,9:17;4:15,12:53,4:29,7:48,9:18;4:14,12:53,4:29,7:48,9:19;4:13,12:53,4:29,7:49,9:19;4:13,12:53,4:29,7:49,9:20;4:12,12:53,4:29,7:50,9:21;4:12,12:54,4:29,7:50,9:22;4:11,12:54,4:29,7:51,9:23|4:11,12:54,4:29,7:52,9:23;4:10,12:54,4:29,7:52,9:24;4:10,12:54,4:29,7:53,9:25;4:10,12:54,4:30,7:53,9:25;4:09,12:55,4:30,7:54,9:26;4:09,12:55,4:30,7:54,9:27;4:09,12:55,4:30,7:54,9:27;4:08,12:55,4:30,7:55,9:28;4:08,12:55,4:30,7:55,9:28;4:08,12:55,4:30,7:56,9:29;4:08,12:56,4:31,7:56,9:29;4:08,12:56,4:31,7:57,9:30;4:08,12:56,4:31,7:57,9:30;4:08,12:56,4:31,7:57,9:31;4:08,12:57,4:31,7:58,9:31;4:08,12:57,4:31,7:58,9:31;4:08,12:57,4:32,7:58,9:32;4:08,12:57,4:32,7:59,9:32;4:08,12:57,4:32,7:59,9:32;4:08,12:58,4:32,7:59,9:33;4:08,12:58,4:32,7:59,9:33;4:08,12:58,4:33,8:00,9:33;4:09,12:58,4:33,8:00,9:33;4:09,12:58,4:33,8:00,9:33;4:09,12:59,4:33,8:00,9:34;4:10,12:59,4:33,8:00,9:34;4:10,12:59,4:34,8:00,9:34;4:10,12:59,4:34,8:00,9:34;4:11,1:00,4:34,8:00,9:34;4:11,1:00,4:34,8:00,9:34|4:12,1:00,4:35,8:00,9:33;4:12,1:00,4:35,8:00,9:33;4:13,1:00,4:35,8:00,9:33;4:13,1:00,4:35,8:00,9:33;4:14,1:01,4:35,8:00,9:33;4:14,1:01,4:36,8:00,9:32;4:15,1:01,4:36,8:00,9:32;4:16,1:01,4:36,8:00,9:32;4:16,1:01,4:36,8:00,9:32;4:17,1:01,4:36,7:59,9:31;4:18,1:02,4:37,7:59,9:31;4:19,1:02,4:37,7:59,9:30;4:19,1:02,4:37,7:59,9:30;4:20,1:02,4:37,7:58,9:29;4:21,1:02,4:37,7:58,9:29;4:22,1:02,4:37,7:58,9:28;4:22,1:02,4:37,7:57,9:28;4:23,1:02,4:38,7:57,9:27;4:24,1:02,4:38,7:56,9:26;4:25,1:02,4:38,7:56,9:26;4:26,1:03,4:38,7:55,9:25;4:27,1:03,4:38,7:55,9:24;4:27,1:03,4:38,7:54,9:23;4:28,1:03,4:38,7:54,9:23;4:29,1:03,4:38,7:53,9:22;4:30,1:03,4:38,7:53,9:21;4:31,1:03,4:38,7:52,9:20;4:32,1:03,4:38,7:51,9:19;4:33,1:03,4:38,7:51,9:18;4:34,1:03,4:38,7:50,9:17;4:35,1:02,4:38,7:49,9:16|4:35,1:02,4:38,7:49,9:15;4:36,1:02,4:38,7:48,9:14;4:37,1:02,4:38,7:47,9:13;4:38,1:02,4:38,7:46,9:12;4:39,1:02,4:38,7:46,9:11;4:40,1:02,4:37,7:45,9:10;4:41,1:02,4:37,7:44,9:09;4:42,1:02,4:37,7:43,9:08;4:43,1:02,4:37,7:42,9:07;4:44,1:01,4:37,7:41,9:06;4:44,1:01,4:37,7:40,9:05;4:45,1:01,4:36,7:40,9:04;4:46,1:01,4:36,7:39,9:02;4:47,1:01,4:36,7:38,9:01;4:48,1:01,4:36,7:37,9:00;4:49,1:00,4:35,7:36,8:59;4:50,1:00,4:35,7:35,8:57;4:51,1:00,4:35,7:34,8:56;4:51,1:00,4:34,7:33,8:55;4:52,1:00,4:34,7:32,8:54;4:53,12:59,4:34,7:31,8:52;4:54,12:59,4:33,7:29,8:51;4:55,12:59,4:33,7:28,8:50;4:56,12:59,4:32,7:27,8:49;4:56,12:58,4:32,7:26,8:47;4:57,12:58,4:32,7:25,8:46;4:58,12:58,4:31,7:24,8:45;4:59,12:57,4:31,7:23,8:43;4:59,12:57,4:30,7:22,8:42;5:00,12:57,4:30,7:20,8:41;5:01,12:56,4:29,7:19,8:39|5:02,12:56,4:29,7:18,8:38;5:03,12:56,4:28,7:17,8:37;5:03,12:56,4:28,7:16,8:35;5:04,12:55,4:27,7:15,8:34;5:05,12:55,4:26,7:13,8:32;5:05,12:55,4:26,7:12,8:31;5:06,12:54,4:25,7:11,8:30;5:07,12:54,4:25,7:10,8:28;5:08,12:54,4:24,7:08,8:27;5:08,12:53,4:23,7:07,8:26;5:09,12:53,4:23,7:06,8:24;5:10,12:52,4:22,7:05,8:23;5:10,12:52,4:21,7:03,8:22;5:11,12:52,4:21,7:02,8:20;5:12,12:51,4:20,7:01,8:19;5:12,12:51,4:19,7:00,8:18;5:13,12:51,4:18,6:58,8:16;5:14,12:50,4:18,6:57,8:15;5:14,12:50,4:17,6:56,8:14;5:15,12:50,4:16,6:55,8:12;5:16,12:49,4:16,6:53,8:11;5:16,12:49,4:15,6:52,8:10;5:17,12:49,4:14,6:51,8:08;5:17,12:48,4:13,6:50,8:07;5:18,12:48,4:13,6:48,8:06;5:19,12:47,4:12,6:47,8:04;5:19,12:47,4:11,6:46,8:03;5:20,12:47,4:10,6:45,8:02;5:20,12:46,4:09,6:43,8:01;5:21,12:46,4:09,6:42,7:59|5:22,12:46,4:08,6:41,7:58;5:22,12:45,4:07,6:40,7:57;5:23,12:45,4:06,6:39,7:56;5:23,12:45,4:05,6:37,7:54;5:24,12:45,4:05,6:36,7:53;5:25,12:44,4:04,6:35,7:52;5:25,12:44,4:03,6:34,7:51;5:26,12:44,4:02,6:33,7:50;5:26,12:43,4:01,6:31,7:49;5:27,12:43,4:01,6:30,7:47;5:28,12:43,4:00,6:29,7:46;5:28,12:43,3:59,6:28,7:45;5:29,12:42,3:58,6:27,7:44;5:29,12:42,3:58,6:26,7:43;5:30,12:42,3:57,6:25,7:42;5:31,12:42,3:56,6:24,7:41;5:31,12:41,3:55,6:23,7:40;5:32,12:41,3:54,6:21,7:39;5:32,12:41,3:54,6:20,7:38;5:33,12:41,3:53,6:19,7:37;5:34,12:41,3:52,6:18,7:36;5:34,12:41,3:51,6:17,7:35;5:35,12:40,3:51,6:16,7:34;5:36,12:40,3:50,6:15,7:33;5:36,12:40,3:49,6:14,7:32;5:37,12:40,3:49,6:14,7:32;5:37,12:40,3:48,6:13,7:31;5:38,12:40,3:47,6:12,7:30;4:39,11:40,2:47,5:11,6:29;4:39,11:40,2:46,5:10,6:28;4:40,11:40,2:45,5:09,6:28|4:41,11:40,2:45,5:08,6:27;4:41,11:40,2:44,5:07,6:26;4:42,11:40,2:44,5:07,6:26;4:43,11:40,2:43,5:06,6:25;4:43,11:40,2:43,5:05,6:24;4:44,11:40,2:42,5:04,6:24;4:45,11:40,2:41,5:04,6:23;4:45,11:40,2:41,5:03,6:23;4:46,11:40,2:40,5:02,6:22;4:47,11:40,2:40,5:02,6:21;4:47,11:40,2:40,5:01,6:21;4:48,11:40,2:39,5:01,6:21;4:49,11:40,2:39,5:00,6:20;4:49,11:40,2:38,5:00,6:20;4:50,11:41,2:38,4:59,6:19;4:51,11:41,2:38,4:59,6:19;4:52,11:41,2:37,4:58,6:19;4:52,11:41,2:37,4:58,6:18;4:53,11:41,2:37,4:57,6:18;4:54,11:42,2:37,4:57,6:18;4:54,11:42,2:36,4:57,6:18;4:55,11:42,2:36,4:56,6:17;4:56,11:42,2:36,4:56,6:17;4:56,11:43,2:36,4:56,6:17;4:57,11:43,2:36,4:56,6:17;4:58,11:43,2:36,4:55,6:17;4:59,11:44,2:35,4:55,6:17;4:59,11:44,2:35,4:55,6:17;5:00,11:44,2:35,4:55,6:17;5:01,11:45,2:35,4:55,6:17|5:01,11:45,2:35,4:55,6:17;5:02,11:45,2:35,4:55,6:17;5:03,11:46,2:35,4:55,6:17;5:03,11:46,2:36,4:55,6:17;5:04,11:47,2:36,4:55,6:17;5:05,11:47,2:36,4:55,6:17;5:05,11:47,2:36,4:55,6:18;5:06,11:48,2:36,4:55,6:18;5:07,11:48,2:36,4:55,6:18;5:07,11:49,2:37,4:55,6:18;5:08,11:49,2:37,4:56,6:19;5:09,11:50,2:37,4:56,6:19;5:09,11:50,2:38,4:56,6:19;5:10,11:51,2:38,4:56,6:20;5:10,11:51,2:38,4:57,6:20;5:11,11:51,2:39,4:57,6:20;5:12,11:52,2:39,4:58,6:21;5:12,11:52,2:39,4:58,6:21;5:13,11:53,2:40,4:58,6:22;5:13,11:53,2:40,4:59,6:22;5:14,11:54,2:41,4:59,6:22;5:14,11:54,2:41,5:00,6:23;5:15,11:55,2:42,5:00,6:24;5:15,11:55,2:42,5:01,6:24;5:16,11:56,2:43,5:01,6:25;5:16,11:56,2:44,5:02,6:25;5:17,11:57,2:44,5:03,6:26;5:17,11:57,2:45,5:03,6:26;5:17,11:58,2:45,5:04,6:27;5:18,11:58,2:46,5:05,6:28;5:18,11:59,2:47,5:05,6:28".split("|").map(m=>m.split(";").map(d=>d.split(",")));
+const M="يناير فبراير مارس أبريل مايو يونيو يوليو أغسطس سبتمبر أكتوبر نوفمبر ديسمبر".split(" "),W="الأحد الاثنين الثلاثاء الأربعاء الخميس الجمعة السبت".split(" ");
+// key, label, sub, prayer index, ingredients, estimated kcal
+const C=[["fajr","الفجر","",0],["sabah","أذكار الصباح","بعد الفجر"],["birds","رعاية العصافير","بعد الأذكار"],["banana","موزة","7 ص",,,105],["breakfast","الفطار","9 ص",,"رغيف بلدي بجبنة شيدر، ونص بكريمة بندق (1 لـ 2 معلقة كبيرة)",615],["dhuhr","الظهر","",1],["eggs","بيض وجبنة","1 م",,"رغيف بلدي، بيضتين، 2 معلقة قريش، معلقة اسطنبولي، 2 معلقة صلصة، 1 لـ 2 معلقة زيت زيتون",660],["asr","العصر","",2],["masaa","أذكار المساء","بعد العصر"],["milk","كوباية اللبن","بعد العصر",,"كوباية لبن، 2 معلقة دبس تمر، 2 معلقة كريمة بندق أو زبدة لوز، معلقة صغيرة كاكاو خام",460],["lunch","الغداء","بعد اللبن",,"8 معالق أرز، ربع فرخة، كبشتين ملوخية",550],["maghrib","المغرب","",3],["nuts","مكسرات","بعد المغرب",,"10 فستق، 10 لوز، 5 عين جمل",240],["isha","العشاء","",4],["qiyam","قيام الليل","بعد العشاء"],["dates","تمر","آخر اليوم",,"3 تمرات",135],["nawm","أذكار النوم","قبل النوم"],["quran","ورد القرآن",""],["english","إنجليزي","10 دقائق+"],["tadabbur","فيديو تدبر","أو فهم قرآن"],["kradis","محاضرة كراديس","أحد وأربعاء"],["mom","مساعدة الأم",""]];
+const D=[["الفجر","صلاة الفجر","وبعدها أذكار الصباح ثم ورد القرآن",1],["بعد الفجر","أذكار الصباح","بعد الصلاة على طول، وقبل الشروق"],["بعد الأذكار","رعاية العصافير",""],["7:00 صباحًا","موزة",""],["9:00 صباحًا","الفطار",["رغيف بلدي مع جبنة شيدر","نص مع كريمة بندق، من معلقة لمعلقتين كبار (كل 32 جرام = 178 سعر)"]],["بعد الفطار","إنجليزي","مذاكرة 10 دقائق على الأقل"],["الظهر","صلاة الظهر","في التوقيت الصيفي الأذان حوالي 1:00، فالصلاة قبل الأكل",1],["1:00 ظهرًا","وجبة البيض والجبنة",["رغيف بلدي","بيضتين","معلقتين كبار جبنة قريش","معلقة كبيرة جبنة اسطنبولي","معلقتين كبار صلصة طماطم","من معلقة لمعلقتين كبار زيت زيتون"]],["العصر","صلاة العصر","وبعدها أذكار المساء، ثم اللبن، ثم الغداء",1],["بعد العصر","أذكار المساء","بعد الصلاة على طول، وقبل المغرب"],["بعد العصر","كوباية اللبن",["كوباية لبن","معلقتين كبار دبس تمر","معلقتين كريمة بندق أو زبدة لوز","معلقة صغيرة كاكاو خام"]],["بعد اللبن","الغداء",["تمن معالق أرز","ربع فرخة","كبشتين ملوخية"]],["بعد الغداء","مساعدة الأم","غسيل مواعين أو طبخ أو نشر غسيل، المهم المشاركة"],["المغرب","صلاة المغرب","وبعدها فيديو تدبر أو فهم قرآن",1],["بعد المغرب","مكسرات",["عشر فستق","عشر لوز","خمس عين جمل"]],["العشاء","صلاة العشاء","",1],["الأحد والأربعاء","محاضرة معسكر كراديس","@"],["بعد العشاء","قيام الليل","في أي وقت من بعد العشاء لحد الفجر"],["آخر اليوم","تمر","تلات تمرات، اختياري"],["قبل النوم","أذكار النوم","آخر حاجة وإنتِ على السرير"]];
+const R=[["المغرب","الفطار","التمر، ثم وجبة الغداء: الأرز والفراخ والملوخية"],["بعد العشاء","سناك","كوباية اللبن والمكسرات"],["السحور","وجبة البيض والجبنة","ومعاها الموزة. رغيف الشيدر وكريمة البندق بديل ليها في أيام تانية"]];
+// program row -> column key; notes that name other columns are dropped once one of those is edited or removed
+const DK="fajr sabah birds banana breakfast english dhuhr eggs asr masaa milk lunch mom maghrib nuts isha kradis qiyam dates nawm".split(" "),DEP={fajr:["sabah","quran"],birds:["sabah"],asr:["masaa","milk","lunch"],maghrib:["tadabbur"]};
+const DEF=C.map(c=>{const o={k:c[0],l:c[1],s:c[2]};if(c[3]!==undefined)o.p=c[3];if(c[4])o.i=c[4];if(c[5])o.c=c[5];if(c[0]==="kradis")o.d=[0,3];return o});
+const esc=t=>String(t).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+let items=DEF,K={},iready=false,lec="",lecOk=false,cur=1,open=null; // open: null, "" for a new item, or the key being edited
+const live=()=>items.filter(x=>!x.off);
+const clean=a=>{const seen=new Set();return a.filter(x=>x&&/^\w{1,30}$/.test(x.k)&&typeof x.l==="string"&&!seen.has(x.k)&&seen.add(x.k)).map(x=>{const o={k:x.k,l:x.l,s:typeof x.s==="string"?x.s:""};if([0,1,2,3,4].includes(x.p))o.p=x.p;if(typeof x.i==="string"&&x.i)o.i=x.i;if(x.c>0&&x.c<=5000)o.c=Math.round(x.c);if(Array.isArray(x.d)){const d=x.d.filter(n=>n>=0&&n<7);if(d.length&&d.length<7)o.d=d}if(x.e)o.e=1;if(x.v)o.v=1;if(x.off)o.off=1;return o})};
+const $=i=>document.getElementById(i),now=new Date();
+let m=now.getFullYear()===2027?now.getMonth():0,db=null,ready=false,exists=false,base={},pend={},stop=null,timer=0,chain=Promise.resolve();
+const say=(t,bad)=>{$("st").textContent=t;$("st").className=bad?"bad":""};
+const row=a=>`<div class="r${a[3]?" p":""}"><time>${esc(a[0])}</time><div><b>${esc(a[1])}</b>${Array.isArray(a[2])?`<ul>${a[2].map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:a[2]&&a[2]!=="@"?`<p>${esc(a[2])}</p>`:""}${a[4]==="kradis"?`<label for="lec">المعاد</label><input id="lec" maxlength="80" placeholder="اكتبي معاد المحاضرة" value="${esc(lec)}"${lecOk?"":" disabled"}>`:""}</div></div>`;
+function program(){
+  const by=Object.fromEntries(items.map(x=>[x.k,x])),bad=k=>!by[k]||by[k].off||by[k].e||by[k].v,mine=x=>[x.s,x.l,x.i||"",x.p!==undefined,x.k];
+  const all=DK.map((k,i)=>[k,D[i]]).filter(([k])=>by[k]&&!by[k].off).map(([k,d])=>by[k].e?mine(by[k]):[d[0],d[1],(DEP[k]||[]).some(bad)&&k!=="birds"?"":d[2],d[3],k]),rows=all.filter(q=>!by[q[4]].v);
+  live().forEach((x,i,a)=>{const own=all.find(q=>q[4]===x.k);if(own?!x.v:!x.e&&!x.v)return;let n=-1;for(let j=i-1;j>=0&&n<0;j--)n=rows.findIndex(r=>r[4]===a[j].k);rows.splice(n+1,0,own||mine(x))});
+  $("d").innerHTML=`<h2>برنامج اليوم</h2>${rows.map(row).join("")}<h2>الأكل في رمضان (اقتراح بنفس الوجبات)</h2>${R.map(row).join("")}<p class="n">السعرات اللي بتظهر تحت اسم اليوم هي مجموع الوجبات اللي علّمتي عليها. الأرقام تقديرية بأحجام متوسطة، وبتتغير حسب حجم الرغيف وكمية الزيت وكريمة البندق.</p><p class="n">مواعيد الصلاة محسوبة للقاهرة بطريقة الهيئة المصرية العامة للمساحة، وفيها التوقيت الصيفي. الفرق عن التقويم الرسمي ممكن يبقى دقيقة أو اتنين. رمضان متوقع يبدأ 8 فبراير، ويتأكد بالرؤية.</p>`;
+}
+function form(){
+  const x=items.find(y=>y.k===open)||{l:"",s:""},L=live().filter(y=>y.k!==open),a=live(),at=open?a.findIndex(y=>y.k===open)-1:a.length-1,prev=a[at]?a[at].k:"";
+  return `<form id="f" novalidate><label>الاسم<input id="fl" maxlength="40" value="${esc(x.l)}"></label><label>الوقت أو ملحوظة قصيرة<input id="fs" maxlength="30" value="${esc(x.s)}" placeholder="مثلًا: بعد المغرب"></label><label>المكونات أو التفاصيل<textarea id="fi" rows="2" maxlength="200">${esc(x.i||"")}</textarea></label><label>السعرات (لو أكل)<input id="fc" inputmode="numeric" maxlength="5" value="${x.c||""}"></label><label>مكانها في الجدول<select id="fp"><option value="">في الأول</option>${L.map(y=>`<option value="${y.k}"${y.k===prev?" selected":""}>بعد ${esc(y.l)}</option>`).join("")}</select></label><fieldset><legend>الأيام</legend><div class="dy">${[6,0,1,2,3,4,5].map(n=>`<label><input type="checkbox" id="fd${n}"${!x.d||x.d.includes(n)?" checked":""}>${W[n]}</label>`).join("")}</div></fieldset><p id="fe" role="alert"></p><div class="ac"><button class="go">حفظ</button><button type="button" data-a="cancel">إلغاء</button></div></form>`;
+}
+function editor(){
+  const off=items.filter(x=>x.off),z=iready?"":" disabled";
+  $("e").innerHTML=`<h2>تعديل الخطة</h2><p>اسحبي أي حاجة من النقط اللي على يمينها عشان تغيري مكانها. أي تغيير هنا بيتطبق على كل الشهور.</p>${open===""?form():`<button class="go" data-a="new"${z}>إضافة حاجة جديدة</button>`}<div id="ls" style="margin-top:12px">${live().map(x=>`<div class="x${x.p!==undefined?" p":""}" data-r="${x.k}"><button class="h" data-h="${x.k}" aria-label="نقل ${esc(x.l)}، بالسحب أو بسهم فوق وتحت"${iready&&open===null?"":" disabled"}><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="7" cy="4" r="1.8"/><circle cx="13" cy="4" r="1.8"/><circle cx="7" cy="10" r="1.8"/><circle cx="13" cy="10" r="1.8"/><circle cx="7" cy="16" r="1.8"/><circle cx="13" cy="16" r="1.8"/></svg></button><div><b>${esc(x.l)}</b><small>${esc([x.s,x.c?x.c+" سعر":"",x.d?x.d.map(n=>W[n]).join(" و"):""].filter(Boolean).join("، "))}</small></div><button data-a="edit" data-k="${x.k}" aria-label="تغيير ${esc(x.l)}"${z}>تغيير</button><button data-a="del" data-k="${x.k}" aria-label="حذف ${esc(x.l)}"${z}>حذف</button></div>${open===x.k?form():""}`).join("")}</div>${off.length?`<h2>المحذوفات</h2><p>لو رجّعتي حاجة، علاماتها القديمة بترجع معاها.</p><div>${off.map(x=>`<div class="x"><div><b>${esc(x.l)}</b></div><button data-a="back" data-k="${x.k}" aria-label="رجوع ${esc(x.l)}"${z}>رجّعيها</button></div>`).join("")}</div>`:""}<h2>حفظ البيانات في ملف</h2><p>النسخة الاحتياطية فيها كل العلامات والتعديلات. نزّليها كل فترة واحفظيها في مكان تاني، عشان لو الموبايل ضاع أو اتغير.</p><div class="ac"><button class="go" data-a="backup">نسخة احتياطية</button><button data-a="restore">استرجاع</button></div>`;
+}
+function use(a,keep){items=a;K=Object.fromEntries(live().filter(x=>x.c).map(x=>[x.k,x.c]));program();if(!keep)editor();build(1)}
+function store(next,msg){
+  const old=items;use(next);say("بيحفظ…");
+  chain=chain.then(async()=>{
+    try{await db.doc("settings/items").set({items:next});say(msg)}
+    catch(e){if(items===next)use(old);say("التعديل ما اتحفظش، جربي تاني.",1)}
+  });
+}
+$("ms").innerHTML=M.map((x,i)=>`<button data-m="${i}">${x}</button>`).join("");
+const on=(d,k)=>{const p=pend[d+"."+k];return p===undefined?!!(base["d"+d]&&base["d"+d][k]):p};
+function paint(){
+  const n={},tot={},cal={};
+  for(const b of $("t").querySelectorAll("td button")){const{d,k}=b.dataset,v=on(d,k);b.setAttribute("aria-pressed",v);b.disabled=!ready;tot[k]=(tot[k]||0)+1;n[k]=(n[k]||0)+v;if(v&&K[k])cal[d]=(cal[d]||0)+K[k]}
+  for(const e of $("t").querySelectorAll("em"))e.textContent=cal[e.dataset.c]?cal[e.dataset.c].toLocaleString("en-US")+" سعر":"";
+  for(const c of $("t").querySelectorAll("tfoot td"))c.textContent=n[c.dataset.k]+"/"+tot[c.dataset.k];
+}
+function build(keep){
+  const C=live(),T=$("t"),X=T.scrollLeft,Y=T.scrollTop;
+  $("h").textContent=`خطة شهر ${M[m]} 2027`;
+  for(const b of $("ms").children)b.setAttribute("aria-pressed",+b.dataset.m===m);
+  $("ms").children[m].scrollIntoView({block:"nearest",inline:"center"});
+  $("t").innerHTML=`<table><thead><tr><th scope="col">اليوم</th>${C.map(c=>`<th scope="col" class="${c.p!==undefined?"p":c.i?"w":""}">${esc(c.l)}${c.s?`<small>${esc(c.s)}</small>`:""}${c.i?`<small class="i">${esc(c.i)}</small>`:""}${c.c?`<small><b>${c.c} سعر</b></small>`:""}</th>`).join("")}</tr></thead><tbody>${PT[m].map((t,i)=>{
+    const d=i+1,w=new Date(2027,m,d).getDay(),today=now.getFullYear()===2027&&now.getMonth()===m&&now.getDate()===d;
+    return `<tr class="${w===5?"f ":""}${today?"now":""}"><th scope="row"><b>${d}</b><span>${W[w]}</span><em data-c="${d}"></em></th>${C.map(c=>c.d&&!c.d.includes(w)?"<td></td>":`<td${c.p!==undefined?' class="p"':""}><button data-d="${d}" data-k="${c.k}" aria-label="${esc(c.l)}، ${W[w]} ${d}">${c.p!==undefined?`<span>${t[c.p]}</span>`:""}<i></i></button></td>`).join("")}</tr>`}).join("")}</tbody><tfoot><tr><th scope="row">ما تم إنجازه</th>${C.map(c=>`<td data-k="${c.k}"></td>`).join("")}</tr></tfoot></table>`;
+  if(keep){T.scrollLeft=X;T.scrollTop=Y;paint();return}
+  $("t").scrollTo(0,0);
+  const r=$("t").querySelector(".now");if(r)$("t").scrollTop=Math.max(0,r.offsetTop-190);
+  paint();
+}
+const ref=()=>db.doc("months/2027-"+String(m+1).padStart(2,"0"));
+function listen(){
+  if(stop)stop();
+  clearTimeout(timer);ready=false;exists=false;base={};pend={};build();
+  if(!db)return;
+  say("بيحمّل علاماتك…");
+  timer=setTimeout(()=>say("مش قادر أوصل لعلاماتك دلوقتي. اتأكدي من النت وهيكمل لوحده.",1),10000);
+  stop=ref().onSnapshot(s=>{
+    base=s.data()||{};
+    if(!s.metadata.fromCache){clearTimeout(timer);exists=s.exists;if(!ready){ready=true;say("دوسي على المربع لما تخلصي، وبيتحفظ لوحده")}}
+    paint();
+  },()=>{clearTimeout(timer);ready=false;paint();say("الحفظ وقف. اقفلي الصفحة وافتحيها تاني.",1)});
+}
+function tap(b){
+  const d=b.dataset.d,k=b.dataset.k,id=d+"."+k,v=!on(d,k),r=ref(),month=m;
+  pend[id]=v;paint();say("بيحفظ…");
+  chain=chain.then(async()=>{
+    const body={["d"+d]:{[k]:v}};
+    const go=async()=>{const s=(month===m&&exists)||(await r.get()).exists;if(s)await r.update(body);else await r.set(body);if(month===m)exists=true};
+    try{
+      try{await go()}catch(e){if(e.code!=="unavailable")throw e;await new Promise(f=>setTimeout(f,600+Math.random()*600));await go()}
+      if(month===m){const x={...base["d"+d],[k]:v};base={...base,["d"+d]:x}}
+      say("اتحفظ");
+    }catch(e){say("العلامة دي ما اتحفظتش، جربي تاني.",1)}
+    if(month===m&&pend[id]===v)delete pend[id];
+    paint();
+  });
+}
+$("t").addEventListener("click",e=>{const b=e.target.closest("td button");if(b&&ready)tap(b)});
+$("ms").addEventListener("click",e=>{const b=e.target.closest("button");if(b){m=+b.dataset.m;view(1);listen()}});
+function view(a){cur=a;["t","d","e"].forEach((x,i)=>{$(x).hidden=a!==i+1;$("v"+(i+1)).setAttribute("aria-pressed",a===i+1)})}
+for(const n of[1,2,3])$("v"+n).onclick=()=>view(n);
+$("e").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-a]");if(!b)return;
+  const{a,k}=b.dataset,flip=v=>items.map(x=>{if(x.k!==k)return x;const o={...x};if(v)o.off=1;else delete o.off;return o});
+  if(a==="backup")backup();
+  else if(a==="restore")$("bf").click();
+  else if(a==="new"||a==="edit"){open=a==="new"?"":k;editor();$("f").scrollIntoView({block:"nearest"});$("fl").focus()}
+  else if(a==="cancel"){open=null;editor()}
+  else if(iready){if(open===k)open=null;store(flip(a==="del"),a==="del"?"اتحذفت. تلاقيها تحت في المحذوفات لو عايزة ترجّعيها":"رجعت")}
+});
+$("e").addEventListener("submit",e=>{
+  e.preventDefault();if(!iready)return;
+  const v=i=>$(i).value.trim().replace(/\s+/g," "),l=v("fl"),cs=v("fc").replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/[,٬]/g,""),d=[0,1,2,3,4,5,6].filter(n=>$("fd"+n).checked);
+  const err=!l?"اكتبي الاسم.":cs&&!(/^\d+$/.test(cs)&&+cs<=5000)?"السعرات لازم تكون رقم لحد 5000.":!d.length?"اختاري يوم واحد على الأقل.":"";
+  if(err){$("fe").textContent=err;return}
+  const was=items.find(x=>x.k===open),o={k:was?was.k:"x"+Date.now().toString(36),l,s:v("fs"),e:1};
+  if(was&&was.p!==undefined)o.p=was.p;if(v("fi"))o.i=v("fi");if(+cs)o.c=+cs;if(d.length<7)o.d=d;
+  const rest=items.filter(x=>x!==was),at=$("fp").value,a=live(),w=a.indexOf(was);if(was&&(was.v||at!==(w>0?a[w-1].k:"")))o.v=1;
+  rest.splice(at?rest.findIndex(x=>x.k===at)+1:0,0,o);open=null;store(rest,was?"اتحفظ التغيير":"اتضافت في كل الشهور");
+});
+$("d").addEventListener("change",async e=>{
+  if(e.target.id!=="lec")return;lec=e.target.value.trim();say("بيحفظ…");
+  try{await db.doc("settings/main").set({lecture:lec});say("اتحفظ")}catch(x){say("المعاد ما اتحفظش، جربي تاني.",1)}
+});
+// Drag: the held row never leaves the page, its neighbours hop over it, so touch keeps tracking.
+let drag=null;
+function move(k,at,msg){
+  const x=items.find(y=>y.k===k),a=live(),w=a.indexOf(x);if(!x||at===(w>0?a[w-1].k:""))return false;
+  const rest=items.filter(y=>y!==x);rest.splice(at?rest.findIndex(y=>y.k===at)+1:0,0,{...x,v:1});store(rest,msg);return true;
+}
+const before=q=>q.previousElementSibling?q.previousElementSibling.dataset.r:"";
+function shift(){
+  const q=drag.q,mid=e=>{const b=e.getBoundingClientRect();return b.top+b.height/2};let o;
+  while((o=q.nextElementSibling)&&drag.y>mid(o))q.before(o);
+  while((o=q.previousElementSibling)&&drag.y<mid(o))q.after(o);
+}
+function tick(){
+  if(!drag)return;
+  const E=$("e"),b=E.getBoundingClientRect(),up=b.top+70-drag.y,dn=drag.y-b.bottom+70;
+  if(up>0)E.scrollTop-=Math.min(14,up/4+2);else if(dn>0)E.scrollTop+=Math.min(14,dn/4+2);
+  shift();requestAnimationFrame(tick);
+}
+$("e").addEventListener("pointerdown",e=>{
+  const h=e.target.closest(".h");if(!h||h.disabled||drag||e.button)return;
+  e.preventDefault();drag={id:e.pointerId,q:h.closest(".x"),y:e.clientY};
+  try{h.setPointerCapture(e.pointerId)}catch(x){}
+  drag.q.classList.add("go");document.body.classList.add("dg");requestAnimationFrame(tick);
+});
+addEventListener("pointermove",e=>{if(drag&&e.pointerId===drag.id)drag.y=e.clientY});
+function drop(e){
+  if(!drag||e.pointerId!==drag.id)return;
+  if(e.type==="pointerup"){drag.y=e.clientY;shift()}
+  const q=drag.q;drag=null;document.body.classList.remove("dg");q.classList.remove("go");
+  if(e.type!=="pointerup"||!iready||!move(q.dataset.r,before(q),"اتنقلت في كل الشهور"))editor();
+}
+addEventListener("pointerup",drop);addEventListener("pointercancel",drop);
+$("e").addEventListener("contextmenu",e=>{if(e.target.closest(".h"))e.preventDefault()});
+$("e").addEventListener("keydown",e=>{
+  const h=e.target.closest(".h"),d=e.key==="ArrowUp"?-1:e.key==="ArrowDown"?1:0;if(!h||!d||!iready||drag)return;
+  e.preventDefault();const k=h.dataset.h,a=live().filter(x=>x.k!==k),i=live().findIndex(x=>x.k===k)+d;
+  if(i<0||i>a.length)return;move(k,i?a[i-1].k:"","اتنقلت في كل الشهور");const n=$("e").querySelector(`[data-h="${k}"]`);if(n)n.focus();
+});
+// Backup and restore: one JSON file holding every "plan2027:" value exactly as it is stored.
+const KEY=/^plan2027:(settings\/(items|main)|months\/2027-(0[1-9]|1[0-2]))$/,obj=v=>!!v&&typeof v==="object"&&!Array.isArray(v);
+const stored=()=>Object.fromEntries(Object.keys(localStorage).filter(k=>KEY.test(k)).sort().map(k=>[k,localStorage.getItem(k)]));
+const marks=o=>Object.keys(o).filter(k=>k.includes(":months/")).flatMap(k=>Object.values(o[k])).flatMap(d=>Object.values(d)).filter(v=>v===true).length;
+const parsed=o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[k,JSON.parse(v)]));
+function ask(text,yes,no){
+  $("qt").textContent=text;$("qy").textContent=yes;$("qn").hidden=!no;
+  const q=$("q");q.returnValue="";q.showModal();
+  $("qy").onclick=()=>q.close("yes");$("qn").onclick=()=>q.close();
+  return new Promise(f=>{q.onclose=()=>f(q.returnValue==="yes")});
+}
+async function backup(){
+  await chain;
+  try{
+    const t=new Date(),day=[t.getFullYear(),t.getMonth()+1,t.getDate()].map(n=>String(n).padStart(2,"0")).join("-"),data=parsed(stored());
+    const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({app:"plan2027",version:1,date:day,data},null,1)],{type:"application/json"}));
+    a.download=`plan2027-backup-${day}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+    say(`النسخة الاحتياطية جاهزة، وفيها ${marks(data)} علامة`);
+  }catch(e){say("النسخة الاحتياطية ما اتعملتش، جربي تاني.",1)}
+}
+async function restore(file){
+  let b,ok=false;
+  try{
+    b=JSON.parse(await file.text());const I=b.data["plan2027:settings/items"];
+    ok=b.app==="plan2027"&&obj(b.data)&&Object.keys(b.data).length>0&&Object.entries(b.data).every(([k,v])=>KEY.test(k)&&obj(v)&&(!k.includes(":months/")||Object.values(v).every(obj)))&&(!I||clean(I.items).length>0);
+  }catch(e){ok=false}
+  if(!ok){await ask("الملف ده مش نسخة احتياطية من التطبيق ده، أو فيه حاجة ناقصة.\nبياناتك زي ما هي، ما اتغيرتش.","تمام");return}
+  await chain;
+  let old;
+  try{
+    old=stored();
+    if(!await ask(`هتستبدلي كل البيانات الموجودة دلوقتي (${marks(parsed(old))} علامة) بالنسخة اللي في الملف (${marks(b.data)} علامة${typeof b.date==="string"?"، بتاريخ "+b.date:""}).\nالبيانات الموجودة هتتمسح ومش هترجع. تكمّلي؟`,"استبدال",1))return;
+    await chain;old=stored();
+    const put=o=>{for(const k in stored())localStorage.removeItem(k);for(const k in o)localStorage.setItem(k,o[k])};
+    try{put(Object.fromEntries(Object.entries(b.data).map(([k,v])=>[k,JSON.stringify(v)])))}catch(e){put(old);throw e}
+  }catch(e){say("الاسترجاع ما كملش. بياناتك القديمة زي ما هي.",1);return}
+  await ask("البيانات رجعت من الملف.","تمام");location.reload();
+}
+$("bf").addEventListener("change",e=>{const f=e.target.files[0];e.target.value="";if(f)restore(f)});
+// An installed app can stay open overnight: reload on return so "today" is right.
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&open===null&&!$("q").open&&new Date().toDateString()!==now.toDateString())location.reload()});
+const vals=()=>$("f")?[...$("f").querySelectorAll("[id^=f]")].filter(x=>"value" in x&&x.id!=="f"&&x.type!=="submit").map(x=>[x.id,x.type==="checkbox"?x.checked:x.value]):null;
+const hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot)hot.snapshot(()=>({m,cur,open,f:vals()}));
+async function start(h){
+  h=h||{};if(h.m>=0&&h.m<12)m=h.m;
+  let draft=h.f||null;if(draft)open=h.open;
+  use(items);build();view(h.cur||1);
+  const fill=()=>{if(draft&&$("f")){for(const[i,v]of draft)if($(i))$(i).type==="checkbox"?$(i).checked=v:$(i).value=v}};
+  fill();
+  try{db=window.claude&&window.claude.use?await window.claude.use("db"):null}catch(e){db=null}
+  if(!db){say("الحفظ مش متاح في المتصفح ده. افتحي الصفحة من نافذة عادية مش خفية.",1);return}
+  listen();
+  db.doc("settings/items").onSnapshot(x=>{
+    const a=(x.data()||{}).items,n=Array.isArray(a)?clean(a):DEF,first=!iready&&!x.metadata.fromCache;
+    if(first)iready=true;
+    if(x.metadata.hasPendingWrites)return;
+    const same=JSON.stringify(n)===JSON.stringify(items);
+    if(!same)use(n,(open!==null&&!first)||!!drag);
+    if(first){if(draft===null&&$("f"))draft=vals();if(same||draft)editor();fill();draft=null}
+  },()=>{iready=false;editor()});
+  db.doc("settings/main").onSnapshot(x=>{const v=(x.data()||{}).lecture;lec=typeof v==="string"?v:"";if(!x.metadata.fromCache)lecOk=true;const L=$("lec");if(L){if(document.activeElement!==L)L.value=lec;L.disabled=!lecOk}},()=>{lecOk=false;if($("lec"))$("lec").disabled=true});
+}
+if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data);
+}
+</script>
+<script>
+// Offline and install. Needs https or localhost; opening the file directly still works without it.
+if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+// Ask the browser not to clear the saved marks when space runs low.
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+</script></body></html>
